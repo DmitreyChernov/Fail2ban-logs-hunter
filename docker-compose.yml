@@ -1,3 +1,5 @@
+name: f2b-monitor
+
 services:
   f2b-monitor:
     build: .
@@ -6,7 +8,5 @@ services:
     network_mode: host
     volumes:
       - ./.env:/app/.env:ro
+      - ${CONFIG_ENV_PATH:?CONFIG_ENV_PATH not set}:${CONFIG_ENV_PATH}:ro
       - /var/log:/var/log:ro
-      # Для самообновления
-      - /opt/f2b_monitor:/project
-      - /var/run/docker.sock:/var/run/docker.sock

@@ -1,0 +1,12 @@
+services:
+  f2b-monitor:
+    build: .
+    container_name: f2b-monitor
+    restart: always
+    network_mode: host
+    volumes:
+      - ./.env:/app/.env:ro
+      - /var/log:/var/log:ro
+      # Для самообновления
+      - /opt/f2b_monitor:/project
+      - /var/run/docker.sock:/var/run/docker.sock
